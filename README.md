@@ -1,13 +1,26 @@
-# CHROME EXTENSION
+# Chrome Extensions
 
-To use Extensions in Chrome, you need to add this extension.
+Two small Chrome extensions I made while learning how extensions work.
 
-<h3>HOW TO INSTALL A DEVELOPER VERSION</h3>
+## Meaning Finder
 
-1. Clone my repo
+Select any word on a web page, click the extension icon, and it shows the definition of that word. The definition comes from the free [Dictionary API](https://dictionaryapi.dev/).
 
-2. Go to any of the folder of my Chrome extension.  Open the manifest.json file and add your website to the matches section.
+How it works: a content script picks up the word you select, a background script keeps it, and the popup looks up the meaning and shows it.
 
-3. In the address bar on a new tab, type **chrome://extensions** to open the Extensions page. Select the **Developer mode** check box to enable loading extensions from a folder.
+## Browser Popup
 
-4. Click **Load unpacked extension** or drag the folder with extension onto the page to load the extension. The new extension will be displayed on the page.
+Clicking the extension icon opens a popup with a two player Tic Tac Toe game, drawn with p5.js. You can swap the sketch in `popup.js` for any other p5.js sketch or content.
+
+## How to install
+
+Both extensions use Manifest V2, which newer versions of Chrome no longer load. To try them, use a browser that still supports Manifest V2, or update `manifest.json` to Manifest V3.
+
+1. Clone this repo.
+2. Open `chrome://extensions` in a new tab.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and pick the `Meaning_Finder` or `Browser_Popup` folder.
+
+## Tech used
+
+JavaScript, HTML, Chrome Extensions API, p5.js, Dictionary API
