@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #1f2328;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+canvas {
+  display: block;
+}
+
+div {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1f22;
+    color: #e6edf3;
+  }
+}

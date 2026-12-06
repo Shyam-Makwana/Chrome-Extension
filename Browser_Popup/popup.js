@@ -19,12 +19,10 @@ function draw() {
 
 function mousePressed(){
 	if (!b.winState){
-    if (b.turn === "X"){
-      p1.select(b);
-    } else {
-      p2.select(b);
+    let moved = b.turn === "X" ? p1.select(b) : p2.select(b);
+    if (moved && !b.winState){
+      b.toggleTurn();
     }
-    b.toggleTurn();
   } else {
   	b.newGame();
   }
@@ -70,8 +68,10 @@ class Board {
   //this will allow users to make changes to the board
   update(r, c, t){
     let turn = this.turn;
+    let moved = false;
     this.cells.forEach(function(element){
 			if (element.r === r && element.c === c && element.v === 0){
+        moved = true;
       	element.t = t;
         if(turn==="X"){
         	element.v = 1;
@@ -80,11 +80,15 @@ class Board {
         }
       }
     });
+    if (!moved){
+      return false;
+    }
     let result = this.checkResult()
     if (result){
       this.winState = true;
       this.resultText = "The winner is..." + result;
     }
+    return true;
   }
   
   toggleTurn(){
@@ -153,7 +157,7 @@ class Board {
         p2.win();
       }
     });
-    if (numOpen === 0 ){
+    if (numOpen === 0 && !winner){
       winner = "No one, it's a tie";
     }
     return winner;
@@ -192,8 +196,9 @@ class Player {
     if(b.turn === this.t){
       let cx = int(Math.floor(mouseX/b.cSize));
       let cy = int(Math.floor(mouseY/b.cSize));
-      b.update(cx, cy, this.t);
+      return b.update(cx, cy, this.t);
     }
+    return false;
   }
   
   win(){

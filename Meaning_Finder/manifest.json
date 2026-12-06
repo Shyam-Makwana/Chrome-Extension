@@ -1,23 +1,26 @@
 {
-    "manifest_version": 2,
-    "name": "Meaning Finder",
-    "version": "1.0",
-    "content_scripts": [
-        {
-            "matches": [
-                "<all_urls>"
-            ],
-            "js": [
-                "Content_Script/content.js"
-            ]
-        }
-    ],
-    "background":{
-      "scripts":["BackGround_Script/background.js"]
-    },
-    "browser_action":{
-      "default_icon": "Extension_Icon/search.png",
-      "default_popup": "Popup/Popup.html",
-      "default_title": "Meaning Finder"
+  "manifest_version": 3,
+  "name": "Meaning Finder",
+  "version": "2.0",
+  "description": "Select a word on any page, then click the icon to see what it means.",
+  "icons": {
+    "128": "Extension_Icon/search.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.dictionaryapi.dev/*"],
+  "background": {
+    "service_worker": "BackGround_Script/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["Content_Script/content.js"],
+      "all_frames": true
     }
+  ],
+  "action": {
+    "default_icon": "Extension_Icon/search.png",
+    "default_popup": "Popup/Popup.html",
+    "default_title": "Meaning Finder"
+  }
 }

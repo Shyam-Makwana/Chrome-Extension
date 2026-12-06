@@ -1,13 +1,13 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Chrome Extension For Popup",
-  "version": "1.0",
+  "version": "2.0",
   "description": "This extension popup some sketch, game or any content you want.",
-  "browser_action": {
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
     "default_icon": "icon.png",
     "default_popup": "popup.html"
-  },
-  "permissions": [
-    "activeTab"
-  ]
+  }
 }
